@@ -1,0 +1,23 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+
+# Terraform plans
+*.tfplan
+
+# Local overrides
+*.tfvars
+*.tfvars.json
+
+# SSH
+*.pem
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+
+# kubeconfig artifacts (we keep these local only)
+kubeconfig*
