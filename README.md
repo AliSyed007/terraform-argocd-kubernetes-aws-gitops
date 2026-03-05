@@ -21,3 +21,59 @@
 8) Add GitHub Actions CI/CD pipeline
 9) Harden + limits + probes + cleanup
 10) Recruiter-ready README + architecture diagram
+
+# GitOps Kubernetes Platform on AWS
+Terraform + K3s + ArgoCD + GitHub Actions
+
+This project demonstrates a **secure GitOps platform running Kubernetes on AWS** with infrastructure fully provisioned using **Terraform** and application delivery managed by **ArgoCD**.
+
+Key principles:
+
+- Infrastructure as Code (Terraform)
+- GitOps deployment model
+- Secure Kubernetes API (SSH tunnel only)
+- AWS Free Tier architecture
+- Minimal attack surface
+
+---
+
+# Architecture Overview
+
+```mermaid
+flowchart LR
+
+Developer[Developer Laptop\nWSL Ubuntu]
+
+GitHub[(GitHub Repository\nGitOps Source of Truth)]
+
+Terraform[Terraform]
+
+AWS[(AWS eu-central-1)]
+
+subgraph AWS_VPC["VPC 10.0.0.0/16"]
+    subnet[Public Subnet\n10.0.1.0/24]
+
+    EC2[EC2 t3.micro\nUbuntu 24.04]
+
+    K3s[K3s Kubernetes\nControl Plane]
+
+    ArgoCD[ArgoCD\nGitOps Controller]
+
+end
+
+Developer -- git push --> GitHub
+
+Developer -- terraform apply --> Terraform
+Terraform --> AWS
+
+AWS --> subnet
+subnet --> EC2
+
+EC2 --> K3s
+K3s --> ArgoCD
+
+Developer -- SSH Tunnel\n127.0.0.1:6443 --> EC2
+EC2 --> K3s
+
+ArgoCD -- Watches --> GitHub
+ArgoCD -- Deploys --> K3s
